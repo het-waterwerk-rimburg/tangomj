@@ -102,6 +102,13 @@ const [consentBeforeLink, consentAfterLink = ''] = texts.consent.split('{link}')
 
   <input type="hidden" name="website" value={website} />
 
+  <!-- Honeypot: hidden from visitors, but spam bots fill it in. The script below
+       drops those submissions; Make should also discard any POST where it is not empty. -->
+  <div class="contact-form__trap" aria-hidden="true">
+    <label for="cf-company">Company</label>
+    <input type="text" id="cf-company" name="company" tabindex="-1" autocomplete="off" />
+  </div>
+
   <div class="contact-form__consent">
     <input type="checkbox" id="cf-privacy" name="privacy" required />
     <label for="cf-privacy">
@@ -122,6 +129,14 @@ const [consentBeforeLink, consentAfterLink = ''] = texts.consent.split('{link}')
     flex-direction: column;
     gap: 20px;
     max-width: 520px;
+  }
+
+  .contact-form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .contact-form > :global(.btn) {
@@ -253,6 +268,9 @@ const [consentBeforeLink, consentAfterLink = ''] = texts.consent.split('{link}')
 <script>
   type StatusState = 'success' | 'error';
 
+  /** At most one submission per second per form (stops double clicks and simple scripts). */
+  const MIN_SUBMIT_INTERVAL_MS = 1000;
+
   const forms = document.querySelectorAll<HTMLFormElement>('[data-contact-form]');
 
   /**
@@ -278,6 +296,7 @@ const [consentBeforeLink, consentAfterLink = ''] = texts.consent.split('{link}')
     const status = form.querySelector<HTMLElement>('[data-status]');
     const endpoint = form.getAttribute('action') || '';
     const website = form.dataset.website || 'tangomj';
+    let lastSubmitAt = 0;
 
     if (!endpoint || endpoint === '#') return;
 
@@ -300,6 +319,18 @@ const [consentBeforeLink, consentAfterLink = ''] = texts.consent.split('{link}')
 
       if (!form.checkValidity()) {
         form.reportValidity();
+        return;
+      }
+
+      const now = Date.now();
+      if (form.dataset.sending || now - lastSubmitAt < MIN_SUBMIT_INTERVAL_MS) return;
+      lastSubmitAt = now;
+
+      // A filled-in honeypot means a bot: pretend it worked, send nothing.
+      const trap = form.elements.namedItem('company') as HTMLInputElement | null;
+      if (trap?.value) {
+        form.reset();
+        setStatus('success', form.dataset.messageSuccess ?? '');
         return;
       }
 

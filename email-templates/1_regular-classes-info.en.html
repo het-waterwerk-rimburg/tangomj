@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light only" />
+    <title>Regular tango classes · Tango MJ</title>
+  </head>
+
+  <!--
+    Reply to people who ask about the regular classes through the contact form
+    (Make.com). Times, prices, venue address, Google Maps and WhatsApp community.
+    {{1.name}} is the "name" field of the contact-form webhook (module 1 in Make);
+    change the module number if the webhook is not module 1 in your scenario.
+    Table-based layout + inline styles (email clients strip <style> and don't
+    support flexbox/grid/CSS variables). Palette from src/styles/global.css:
+    navy #073a7c, gold #f6b40e, wine #7a1f2b, text #2c2c2a.
+  -->
+
+  <body style="margin:0; padding:0; background-color:#f4f5f7; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+    <!-- Preheader (preview text in the inbox) -->
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#f4f5f7;">
+      Every Friday at Brandpoort, Landgraaf: class 19:30–20:30, práctica until 22:00. Your first class is €5.
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f5f7;">
+      <tr>
+        <td align="center" style="padding:36px 12px;">
+
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:560px;">
+
+            <!-- ============ Logo ============ -->
+            <tr>
+              <td align="center" style="padding:0 0 24px;">
+                <a href="https://www.tangomj.nl/" target="_blank" style="text-decoration:none;">
+                  <img src="https://www.tangomj.nl/email/tangomj-logo.png" alt="Tango MJ" width="150" height="50" style="display:block; width:150px; height:auto; border:0; outline:none; text-decoration:none;" />
+                </a>
+              </td>
+            </tr>
+
+            <!-- ============ Card ============ -->
+            <tr>
+              <td style="background-color:#ffffff; border:1px solid #e3e6eb; border-radius:16px; overflow:hidden;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+                  <!-- Gold hairline -->
+                  <tr><td style="height:4px; line-height:4px; font-size:0; background-color:#f6b40e; border-radius:16px 16px 0 0;">&nbsp;</td></tr>
+
+                  <!-- Intro -->
+                  <tr>
+                    <td style="padding:36px 32px 8px; font-family:'Inter',Arial,Helvetica,sans-serif; color:#2c2c2a;">
+                      <p style="margin:0 0 12px; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; font-weight:bold; color:#7a1f2b;">
+                        Regular classes · Every Friday
+                      </p>
+                      <h1 style="margin:0 0 20px; font-size:26px; line-height:1.25; font-weight:bold; letter-spacing:-0.02em; color:#073a7c;">
+                        See you on the dance floor
+                      </h1>
+                      <p style="margin:0 0 14px; font-size:15px; line-height:1.7;">Hi {{1.name}},</p>
+                      <p style="margin:0; font-size:15px; line-height:1.7;">
+                        Thank you for your interest in our Argentine tango classes. Here is everything you need to join us on a Friday evening.
+                        No partner needed: we rotate partners, so you will always have someone to dance with.
+                      </p>
+                    </td>
+                  </tr>
+
+                  <!-- Schedule -->
+                  <tr>
+                    <td style="padding:28px 32px 0; font-family:'Inter',Arial,Helvetica,sans-serif;">
+                      <p style="margin:0 0 10px; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; font-weight:bold; color:#6b7280;">Every Friday</p>
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e3e6eb;">
+                        <tr>
+                          <td width="130" valign="top" style="padding:14px 0; border-bottom:1px solid #e3e6eb; font-size:15px; font-weight:bold; color:#073a7c; white-space:nowrap;">19:30 – 20:30</td>
+                          <td valign="top" style="padding:14px 0; border-bottom:1px solid #e3e6eb; font-size:15px; line-height:1.5; color:#2c2c2a;">
+                            <strong>Class</strong><br />
+                            <span style="font-size:13px; color:#6b7280;">Technique, musicality and connection, step by step.</span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td width="130" valign="top" style="padding:14px 0; border-bottom:1px solid #e3e6eb; font-size:15px; font-weight:bold; color:#073a7c; white-space:nowrap;">20:30 – 22:00</td>
+                          <td valign="top" style="padding:14px 0; border-bottom:1px solid #e3e6eb; font-size:15px; line-height:1.5; color:#2c2c2a;">
+                            <strong>Práctica</strong><br />
+                            <span style="font-size:13px; color:#6b7280;">Free practice: dance what you learned and ask us questions.</span>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+
+                  <!-- Prices -->
+                  <tr>
+                    <td style="padding:28px 32px 0; font-family:'Inter',Arial,Helvetica,sans-serif;">
+                      <p style="margin:0 0 10px; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; font-weight:bold; color:#6b7280;">Prices</p>
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td width="50%" valign="top" style="padding:0 6px 0 0;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fdf6e3; border-radius:12px;">
+                              <tr>
+                                <td style="padding:16px 18px;">
+                                  <p style="margin:0; font-size:26px; line-height:1; font-weight:bold; color:#073a7c;">€5</p>
+                                  <p style="margin:6px 0 0; font-size:13px; line-height:1.4; color:#2c2c2a;">Your first class</p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                          <td width="50%" valign="top" style="padding:0 0 0 6px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f5f7; border-radius:12px;">
+                              <tr>
+                                <td style="padding:16px 18px;">
+                                  <p style="margin:0; font-size:26px; line-height:1; font-weight:bold; color:#073a7c;">€15</p>
+                                  <p style="margin:6px 0 0; font-size:13px; line-height:1.4; color:#2c2c2a;">Per class after that</p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                      <p style="margin:12px 0 0; font-size:13px; line-height:1.6; color:#6b7280;">
+                        We also offer class packs. We will tell you all about them at the venue.
+                      </p>
+                    </td>
+                  </tr>
+
+                  <!-- Venue -->
+                  <tr>
+                    <td style="padding:28px 32px 0; font-family:'Inter',Arial,Helvetica,sans-serif;">
+                      <p style="margin:0 0 10px; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; font-weight:bold; color:#6b7280;">Where</p>
+                      <p style="margin:0; font-size:15px; line-height:1.6; color:#2c2c2a;">
+                        <strong style="color:#073a7c;">Zalencentrum de Brandpoort</strong><br />
+                        Hoogstraat 191<br />
+                        6373 HS Landgraaf, Netherlands
+                      </p>
+                      <p style="margin:6px 0 0; font-size:13px; color:#6b7280;">Free parking at the venue.</p>
+                    </td>
+                  </tr>
+
+                  <!-- Buttons -->
+                  <tr>
+                    <td style="padding:24px 32px 0;">
+                      <!-- Two buttons side by side; they stack when the screen is too narrow -->
+                      <div style="font-size:0;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table; margin:0 10px 10px 0;">
+                          <tr>
+                            <td align="center" bgcolor="#073a7c" style="border-radius:10px;">
+                              <a href="https://www.google.com/maps/search/?api=1&amp;query=Zalencentrum+de+Brandpoort%2C+Hoogstraat+191%2C+6373+HS+Landgraaf" target="_blank" style="display:inline-block; padding:13px 24px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">
+                                Open in Google Maps
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table; margin:0 0 10px;">
+                          <tr>
+                            <td align="center" style="border-radius:10px; border:1px solid #073a7c;">
+                              <a href="https://chat.whatsapp.com/BDvSLGgAuqW5THotX58YAh" target="_blank" style="display:inline-block; padding:12px 22px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:14px; font-weight:bold; color:#073a7c; text-decoration:none;">
+                                Join our community
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </div>
+                      <p style="margin:0; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; line-height:1.6; color:#6b7280;">
+                        Our WhatsApp community shares milongas, prácticas and workshops in Limburg and the border region.
+                      </p>
+                    </td>
+                  </tr>
+
+                  <!-- Sign-off -->
+                  <tr>
+                    <td style="padding:32px 32px 36px; font-family:'Inter',Arial,Helvetica,sans-serif; color:#2c2c2a;">
+                      <p style="margin:0 0 14px; font-size:15px; line-height:1.7;">
+                        Questions? Just reply to this email or send us a message on WhatsApp. We look forward to dancing with you!
+                      </p>
+                      <p style="margin:0; font-size:15px; line-height:1.6;">
+                        Warm regards,<br />
+                        <strong style="color:#073a7c;">Maddie &amp; Joel</strong>
+                      </p>
+                    </td>
+                  </tr>
+
+                </table>
+              </td>
+            </tr>
+
+            <!-- ============ Footer ============ -->
+            <tr>
+              <td align="center" style="padding:22px 20px 0; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; line-height:1.7; color:#6b7280;">
+                TangoMJ · Argentine tango in Landgraaf<br />
+                <a href="https://wa.me/31621710803" target="_blank" style="color:#6b7280; text-decoration:none;">+31 6 21710803</a>
+                &nbsp;·&nbsp; <a href="mailto:info@tangomj.nl" style="color:#6b7280; text-decoration:none;">info@tangomj.nl</a>
+                &nbsp;·&nbsp; <a href="https://www.tangomj.nl/" target="_blank" style="color:#6b7280; text-decoration:none;">tangomj.nl</a><br />
+                <span style="color:#9aa1ab;">You receive this email because you contacted us through tangomj.nl.</span>
+                <a href="https://www.tangomj.nl/privacy-policy/" target="_blank" style="color:#9aa1ab;">Privacy Policy</a>
+              </td>
+            </tr>
+
+          </table>
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
