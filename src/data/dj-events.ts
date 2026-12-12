@@ -26,6 +26,10 @@ export interface DjEvent {
   host: string;
   city: Record<Language, string>;
   date: string;
+  /** Last day, for events of several days (YYYY-MM-DD). */
+  endDate?: string;
+  /** Short description per language, shown for upcoming events. */
+  description?: Record<Language, string>;
   poster: ImageMetadata;
   /** Set when the image is a photo instead of a poster: its description per language. */
   photoAlt?: Record<Language, string>;
@@ -39,6 +43,25 @@ const COLOGNE = { en: 'Cologne', nl: 'Keulen', de: 'Köln' };
 const KREFELD = { en: 'Krefeld', nl: 'Krefeld', de: 'Krefeld' };
 
 export const DJ_EVENTS: DjEvent[] = [
+  {
+    name: '¡Feliz NavidADA! Tango Silvester Wuppertal',
+    host: 'Café ADA, Café Tango, Silbersaal',
+    city: { en: 'Wuppertal', nl: 'Wuppertal', de: 'Wuppertal' },
+    date: '2026-12-29',
+    endDate: '2027-01-03',
+    description: {
+      en: 'Six days of Argentine tango between the years, with milongas, workshops, shows and a New Year’s Eve milonga. Joel is one of the festival DJs.',
+      nl: 'Zes dagen Argentijnse tango tussen kerst en nieuwjaar, met milonga’s, workshops, shows en een oudejaarsmilonga. Joel is een van de festival-dj’s.',
+      de: 'Sechs Tage argentinischer Tango zwischen den Jahren, mit Milongas, Workshops, Shows und einer Silvester-Milonga. Joel ist einer der Festival-DJs.',
+    },
+    poster: tangoBrutal2025,
+    photoAlt: {
+      en: 'Joel Correa with headphones at the DJ table',
+      nl: 'Joel Correa met koptelefoon achter de dj-tafel',
+      de: 'Joel Correa mit Kopfhörern am DJ-Pult',
+    },
+    websiteUrl: 'https://www.feliz-navidada.de/',
+  },
   {
     name: 'Milonga La Nocturna',
     host: 'Tango Vida Mia',

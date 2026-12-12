@@ -35,6 +35,17 @@ function formatDate(date: string): string {
     ...(day ? { day: 'numeric' } : {}),
   }).format(value);
 }
+
+/** "29 December 2026 – 3 January 2027" for events of several days. */
+function formatDates(date: string, endDate?: string): string {
+  return endDate ? `${formatDate(date)} – ${formatDate(endDate)}` : formatDate(date);
+}
+
+// Events that have not ended yet (at build time) are shown first, as "Coming up";
+// after they end, the next build moves them into the grid with the others.
+const today = new Date().toISOString().slice(0, 10);
+const upcomingEvents = DJ_EVENTS.filter((event) => (event.endDate ?? event.date) >= today);
+const pastEvents = DJ_EVENTS.filter((event) => !upcomingEvents.includes(event));
 ---
 
 <BaseLayout
@@ -98,9 +109,41 @@ function formatDate(date: string): string {
         <p>{texts.events.intro}</p>
       </div>
 
+      {
+        upcomingEvents.map((event) => (
+          <article class="upcoming" data-reveal>
+            <div class="upcoming__media">
+              <Image
+                src={event.poster}
+                alt={event.photoAlt?.[language] ?? fillText(texts.events.posterAlt, { event: event.name })}
+                widths={[480, 720, 960]}
+                sizes="(min-width: 860px) 420px, 92vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="upcoming__body">
+              <span class="upcoming__badge">{texts.events.upcoming}</span>
+              <p class="event__meta">
+                <time datetime={event.date}>{formatDates(event.date, event.endDate)}</time>
+                <span aria-hidden="true"> · </span>
+                {event.city[language]}
+              </p>
+              <h3 class="upcoming__name">{event.name}</h3>
+              <p class="event__host">{event.host}</p>
+              {event.description && <p class="upcoming__text">{event.description[language]}</p>}
+              {(event.websiteUrl ?? event.instagramUrl) && (
+                <a class="event__link" href={event.websiteUrl ?? event.instagramUrl} target="_blank" rel="noopener">
+                  {event.websiteUrl ? texts.events.viewEvent : texts.events.viewPost} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+
       <ul class="events" data-reveal-group>
         {
-          DJ_EVENTS.map((event) => (
+          pastEvents.map((event) => (
             <li class="event" data-reveal>
               <div class:list={['event__poster', { 'event__poster--photo': event.photoAlt }]}>
                 <Image
@@ -113,7 +156,7 @@ function formatDate(date: string): string {
               </div>
               <div class="event__body">
                 <p class="event__meta">
-                  <time datetime={event.date}>{formatDate(event.date)}</time>
+                  <time datetime={event.date}>{formatDates(event.date, event.endDate)}</time>
                   <span aria-hidden="true"> · </span>
                   {event.city[language]}
                 </p>
@@ -232,6 +275,66 @@ function formatDate(date: string): string {
   }
 
   /* ---- Events ---- */
+  .upcoming {
+    display: grid;
+    margin-top: clamp(24px, 4vw, 40px);
+    background: var(--color-surface);
+    border: 2px solid var(--color-detalle);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+  }
+
+  @media (min-width: 860px) {
+    .upcoming {
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    }
+  }
+
+  .upcoming__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .upcoming__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(22px, 4vw, 40px);
+  }
+
+  .upcoming__badge {
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-principal);
+    background: var(--color-detalle);
+    border-radius: 999px;
+  }
+
+  .upcoming__name {
+    margin: 0 0 4px;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.25;
+    color: var(--color-principal);
+  }
+
+  .upcoming__text {
+    margin: 14px 0 0;
+    color: rgba(44, 44, 42, 0.8);
+  }
+
+  .upcoming .event__link {
+    margin-top: 0;
+  }
+
   .events {
     display: grid;
     gap: clamp(20px, 3vw, 28px);

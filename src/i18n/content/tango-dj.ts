@@ -56,6 +56,7 @@ const en = {
     intro: 'A selection of milongas, concerts and festivals in the Netherlands, Germany and Belgium.',
     viewPost: 'View on Instagram',
     viewEvent: 'View the event',
+    upcoming: 'Coming up',
     posterAlt: 'Poster: {event}',
   },
   callToAction: {
@@ -117,6 +118,7 @@ const nl: TangoDjText = {
     intro: 'Een selectie van milonga’s, concerten en festivals in Nederland, Duitsland en België.',
     viewPost: 'Bekijk op Instagram',
     viewEvent: 'Bekijk het evenement',
+    upcoming: 'Binnenkort',
     posterAlt: 'Affiche: {event}',
   },
   callToAction: {
@@ -176,6 +178,7 @@ const de: TangoDjText = {
     intro: 'Eine Auswahl an Milongas, Konzerten und Festivals in den Niederlanden, Deutschland und Belgien.',
     viewPost: 'Auf Instagram ansehen',
     viewEvent: 'Zum Event',
+    upcoming: 'Demnächst',
     posterAlt: 'Plakat: {event}',
   },
   callToAction: {
