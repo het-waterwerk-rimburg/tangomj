@@ -41,6 +41,7 @@ export const PAGE_PATHS = {
   weddingDance: { en: '/wedding-dance/', nl: '/nl/openingsdans/', de: '/de/hochzeitstanz/' },
   privateLessons: { en: '/private-lessons/', nl: '/nl/privelessen/', de: '/de/privatstunden/' },
   about: { en: '/about/', nl: '/nl/over-ons/', de: '/de/ueber-uns/' },
+  tangoDj: { en: '/tango-dj/', nl: '/nl/tango-dj/', de: '/de/tango-dj/' },
   contact: { en: '/contact/', nl: '/nl/contact/', de: '/de/kontakt/' },
   blog: { en: '/blog/', nl: '/nl/blog/', de: '/de/blog/' },
   newsletter: { en: '/newsletter/', nl: '/nl/nieuwsbrief/', de: '/de/newsletter/' },

@@ -24,6 +24,7 @@ const navLinks: { page: PageId; label: string }[] = [
   { page: 'weddingDance', label: texts.weddingDance },
   { page: 'privateLessons', label: texts.privateLessons },
   { page: 'about', label: texts.about },
+  { page: 'tangoDj', label: texts.tangoDj },
   { page: 'contact', label: texts.contact },
 ];
 ---
@@ -76,7 +77,8 @@ const navLinks: { page: PageId; label: string }[] = [
           ))
         }
       </ul>
-      <Button href={pagePath('home', language, 'contact')} variant="primary" class="site-header__cta">
+      <!-- Links to the contact page (not the home section) so the menu points search engines at /contact/ -->
+      <Button href={pagePath('contact', language)} variant="primary" class="site-header__cta">
         {texts.bookLesson}
       </Button>
     </nav>
@@ -201,10 +203,10 @@ const navLinks: { page: PageId; label: string }[] = [
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  /* Below this width the six links, the button and the language switcher no
+  /* Below this width the seven links, the button and the language switcher no
      longer fit on one row (German labels are the longest): use the menu button.
      Keep in sync with the matchMedia query in the script below. */
-  @media (max-width: 1260px) {
+  @media (max-width: 1360px) {
     .site-header__toggle {
       display: flex;
     }
@@ -266,7 +268,7 @@ const navLinks: { page: PageId; label: string }[] = [
   const nav = document.querySelector<HTMLElement>('[data-nav]');
 
   if (toggle && nav) {
-    const mq = window.matchMedia('(max-width: 1260px)');
+    const mq = window.matchMedia('(max-width: 1360px)');
 
     const setOpen = (open: boolean) => {
       nav.dataset.open = String(open);

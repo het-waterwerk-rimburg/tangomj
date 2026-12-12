@@ -1,0 +1,358 @@
+---
+/**
+ * Tango DJ page (Joel), in any language. Route files only choose the language.
+ * Texts: src/i18n/content/tango-dj.ts. Events and posters: src/data/dj-events.ts.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTA from '../components/CTA.astro';
+import heroPhoto from '../assets/images/dj1.webp';
+import introPhoto from '../assets/images/dj3.webp';
+import { LANGUAGE_DETAILS, pagePath, type Language } from '../i18n/languages';
+import { TANGO_DJ_TEXT } from '../i18n/content/tango-dj';
+import { fillText } from '../i18n/content/common';
+import { DJ_EVENTS, MUSEUM_AFTERNOON, TANGO_BRUTAL_URL } from '../data/dj-events';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const texts = TANGO_DJ_TEXT[language];
+const contactPage = pagePath('contact', language);
+const locale = LANGUAGE_DETAILS[language].htmlLang;
+
+/** "22 November 2024", or "May 2026" when only the month is known. */
+function formatDate(date: string): string {
+  const [year, month, day] = date.split('-').map(Number);
+  const value = new Date(Date.UTC(year, month - 1, day ?? 1));
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: 'UTC',
+    year: 'numeric',
+    month: 'long',
+    ...(day ? { day: 'numeric' } : {}),
+  }).format(value);
+}
+---
+
+<BaseLayout
+  title={texts.meta.title}
+  description={texts.meta.description}
+  language={language}
+  page="tangoDj"
+>
+  <Hero
+    eyebrow={texts.hero.eyebrow}
+    heading={texts.hero.heading}
+    description={texts.hero.description}
+    image={heroPhoto}
+    imageAlt={texts.hero.imageAlt}
+    primaryCta={{ href: contactPage, label: texts.hero.primaryButton }}
+    secondaryCta={{ href: '#events', label: texts.hero.secondaryButton }}
+  />
+
+  <!-- ============ Joel behind the music ============ -->
+  <section class="section">
+    <div class="container bio" data-reveal-group>
+      <div class="bio__media" data-reveal="left">
+        <Image src={introPhoto} alt={texts.intro.photoAlt} widths={[280, 560]} sizes="280px" loading="lazy" />
+      </div>
+      <div class="bio__body" data-reveal="right">
+        <span class="eyebrow">{texts.intro.eyebrow}</span>
+        <h2>{texts.intro.heading}</h2>
+        {texts.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Style ============ -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-intro" data-reveal>
+        <span class="eyebrow">{texts.style.eyebrow}</span>
+        <h2>{texts.style.heading}</h2>
+        <p>{texts.style.intro}</p>
+      </div>
+      <ul class="style-list" data-reveal-group>
+        {
+          texts.style.items.map((item, index) => (
+            <li class="style-item" data-reveal>
+              <span class="style-item__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Events ============ -->
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section-intro" data-reveal>
+        <span class="eyebrow">{texts.events.eyebrow}</span>
+        <h2>{texts.events.heading}</h2>
+        <p>{texts.events.intro}</p>
+      </div>
+
+      <ul class="events" data-reveal-group>
+        {
+          DJ_EVENTS.map((event) => (
+            <li class="event" data-reveal>
+              <div class="event__poster">
+                <Image
+                  src={event.poster}
+                  alt={fillText(texts.events.posterAlt, { event: event.name })}
+                  widths={[360, 540, 720]}
+                  sizes="(min-width: 1000px) 340px, (min-width: 640px) 45vw, 92vw"
+                  loading="lazy"
+                />
+              </div>
+              <div class="event__body">
+                <p class="event__meta">
+                  <time datetime={event.date}>{formatDate(event.date)}</time>
+                  <span aria-hidden="true"> · </span>
+                  {event.city[language]}
+                </p>
+                <h3 class="event__name">{event.name}</h3>
+                <p class="event__host">{event.host}</p>
+                {event.instagramUrl && (
+                  <a class="event__link" href={event.instagramUrl} target="_blank" rel="noopener">
+                    {texts.events.viewPost} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+
+        <li class="also" data-reveal>
+        <h3>{texts.events.alsoHeading}</h3>
+        <ul>
+          <li>
+            <a href={TANGO_BRUTAL_URL} target="_blank" rel="noopener">{texts.events.tangoBrutal}</a>
+          </li>
+          <li>
+            <time datetime={MUSEUM_AFTERNOON.date}>{formatDate(MUSEUM_AFTERNOON.date)}</time>:{' '}
+            <a href={MUSEUM_AFTERNOON.url} target="_blank" rel="noopener">{texts.events.museumAfternoon}</a>
+          </li>
+        </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CTA
+    heading={texts.callToAction.heading}
+    description={texts.callToAction.description}
+    button={{ href: contactPage, label: texts.callToAction.button }}
+  />
+</BaseLayout>
+
+<style>
+  /* ---- Intro (same pattern as the bios on the About page) ---- */
+  .bio {
+    display: grid;
+    gap: clamp(20px, 4vw, 44px);
+    align-items: center;
+  }
+
+  @media (min-width: 720px) {
+    .bio {
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    }
+  }
+
+  .bio__media {
+    width: min(280px, 70vw);
+    margin-inline: auto;
+    border: var(--border-subtle);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-rest);
+  }
+
+  @media (min-width: 720px) {
+    .bio__media {
+      width: 100%;
+    }
+  }
+
+  .bio__media :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .bio__body p {
+    color: rgba(44, 44, 42, 0.8);
+  }
+
+  .bio__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---- Style ---- */
+  .style-list {
+    display: grid;
+    gap: 16px;
+    margin: clamp(24px, 4vw, 40px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 760px) {
+    .style-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  .style-item {
+    padding: clamp(20px, 3vw, 28px);
+    background: var(--color-bg);
+    border: var(--border-subtle);
+    border-radius: var(--radius);
+  }
+
+  .style-item__number {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-acento);
+  }
+
+  .style-item h3 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    color: var(--color-principal);
+  }
+
+  .style-item p {
+    margin: 0;
+    color: rgba(44, 44, 42, 0.8);
+  }
+
+  /* ---- Events ---- */
+  .events {
+    display: grid;
+    gap: clamp(20px, 3vw, 28px);
+    margin: clamp(24px, 4vw, 40px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .events {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .events {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .event {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: var(--border-subtle);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-rest);
+  }
+
+  .event__poster {
+    background: #111;
+  }
+
+  /* Posters are square or 4:5; show them whole, on a square frame. */
+  .event__poster :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .event__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 20px;
+  }
+
+  .event__meta {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-acento);
+  }
+
+  .event__name {
+    margin: 0 0 4px;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: var(--color-principal);
+  }
+
+  .event__host {
+    margin: 0;
+    font-size: 15px;
+    color: rgba(44, 44, 42, 0.75);
+  }
+
+  .event__link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-secundario);
+  }
+
+  .event__link:hover {
+    color: var(--color-acento);
+  }
+
+  /* Last cell of the events grid: fills the row after the seven posters. */
+  .also {
+    align-self: start;
+    padding: clamp(20px, 3vw, 28px);
+    background: var(--color-surface);
+    border: var(--border-subtle);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 1000px) {
+    .also {
+      grid-column: span 2;
+    }
+  }
+
+  .also h3 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    color: var(--color-principal);
+  }
+
+  .also ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  .also li + li {
+    margin-top: 6px;
+  }
+
+  .also a {
+    color: var(--color-secundario);
+  }
+</style>
