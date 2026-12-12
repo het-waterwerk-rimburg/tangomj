@@ -10,7 +10,7 @@ const en = {
   meta: {
     title: 'Tango DJ Joel Correa',
     description:
-      'Joel Correa is a tango DJ from Buenos Aires with a traditional style, playing milongas in Cologne, Krefeld, Wuppertal and Liège since 2024.',
+      'Joel Correa is a tango DJ from Buenos Aires with a traditional style, playing milongas in Heerlen, Cologne, Krefeld, Wuppertal and Liège since 2024.',
   },
   hero: {
     eyebrow: 'Tango DJ',
@@ -53,12 +53,9 @@ const en = {
   events: {
     eyebrow: 'Milongas and events',
     heading: 'Where Joel has played',
-    intro: 'A selection of milongas, concerts and festivals in Germany and Belgium.',
+    intro: 'A selection of milongas, concerts and festivals in the Netherlands, Germany and Belgium.',
     viewPost: 'View on Instagram',
     viewEvent: 'View the event',
-    alsoHeading: 'Also played at',
-    tangoBrutal: 'Tango Brutal 2025, tango festival',
-    museumAfternoon: 'Tango evening in the K+ café of the Kaiser Wilhelm Museum, Krefeld, with live music by Leonel Capitano',
     posterAlt: 'Poster: {event}',
   },
   callToAction: {
@@ -74,7 +71,7 @@ const nl: TangoDjText = {
   meta: {
     title: 'Tango-dj Joel Correa',
     description:
-      'Joel Correa is een tango-dj uit Buenos Aires met een traditionele stijl. Sinds 2024 draait hij op milonga’s in Keulen, Krefeld, Wuppertal en Luik.',
+      'Joel Correa is een tango-dj uit Buenos Aires met een traditionele stijl. Sinds 2024 draait hij op milonga’s in Heerlen, Keulen, Krefeld, Wuppertal en Luik.',
   },
   hero: {
     eyebrow: 'Tango-dj',
@@ -117,12 +114,9 @@ const nl: TangoDjText = {
   events: {
     eyebrow: 'Milonga’s en evenementen',
     heading: 'Waar Joel heeft gedraaid',
-    intro: 'Een selectie van milonga’s, concerten en festivals in Duitsland en België.',
+    intro: 'Een selectie van milonga’s, concerten en festivals in Nederland, Duitsland en België.',
     viewPost: 'Bekijk op Instagram',
     viewEvent: 'Bekijk het evenement',
-    alsoHeading: 'Ook gedraaid op',
-    tangoBrutal: 'Tango Brutal 2025, tangofestival',
-    museumAfternoon: 'Tango-avond in het K+ café van het Kaiser Wilhelm Museum, Krefeld, met livemuziek van Leonel Capitano',
     posterAlt: 'Affiche: {event}',
   },
   callToAction: {
@@ -136,7 +130,7 @@ const de: TangoDjText = {
   meta: {
     title: 'Tango-DJ Joel Correa',
     description:
-      'Joel Correa ist ein Tango-DJ aus Buenos Aires mit traditionellem Stil. Seit 2024 legt er auf Milongas in Köln, Krefeld, Wuppertal und Lüttich auf.',
+      'Joel Correa ist ein Tango-DJ aus Buenos Aires mit traditionellem Stil. Seit 2024 legt er auf Milongas in Heerlen, Köln, Krefeld, Wuppertal und Lüttich auf.',
   },
   hero: {
     eyebrow: 'Tango-DJ',
@@ -179,12 +173,9 @@ const de: TangoDjText = {
   events: {
     eyebrow: 'Milongas und Events',
     heading: 'Wo Joel aufgelegt hat',
-    intro: 'Eine Auswahl an Milongas, Konzerten und Festivals in Deutschland und Belgien.',
+    intro: 'Eine Auswahl an Milongas, Konzerten und Festivals in den Niederlanden, Deutschland und Belgien.',
     viewPost: 'Auf Instagram ansehen',
     viewEvent: 'Zum Event',
-    alsoHeading: 'Außerdem aufgelegt bei',
-    tangoBrutal: 'Tango Brutal 2025, Tangofestival',
-    museumAfternoon: 'Tangoabend im K+ Café des Kaiser Wilhelm Museums, Krefeld, mit Livemusik von Leonel Capitano',
     posterAlt: 'Plakat: {event}',
   },
   callToAction: {

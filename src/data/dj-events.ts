@@ -3,8 +3,9 @@
  * Shown on the Tango DJ page (src/views/TangoDjPage.astro).
  *
  * To add an event: put the poster in src/assets/images/dj-events/, import it
- * below and add an entry. `date` is YYYY-MM-DD, or YYYY-MM when only the month
- * is known (the page then shows the month only).
+ * below and add an entry. `date` is YYYY-MM-DD, YYYY-MM or YYYY: the page
+ * shows only what is known. Posters are shown whole; photos (with `photoAlt`)
+ * fill the frame.
  */
 import type { ImageMetadata } from 'astro';
 import type { Language } from '../i18n/languages';
@@ -15,6 +16,8 @@ import nocturnaNewYear2026 from '../assets/images/dj-events/koeln-la-nocturna-ne
 import cheBandoneon2025 from '../assets/images/dj-events/krefeld-che-bandoneon-2025.jpg';
 import museum2024 from '../assets/images/dj-events/krefeld-kaiser-wilhelm-museum-2024.jpg';
 import liege2024 from '../assets/images/dj-events/liege-milonga-boverie-2024.jpg';
+import tangoBrutal2025 from '../assets/images/dj-events/heerlen-tango-brutal-2025.png';
+import kPlusCafe2025 from '../assets/images/dj-events/krefeld-k-plus-cafe-2025.jpg';
 
 export interface DjEvent {
   /** Name of the event as on the poster (not translated). */
@@ -24,8 +27,12 @@ export interface DjEvent {
   city: Record<Language, string>;
   date: string;
   poster: ImageMetadata;
+  /** Set when the image is a photo instead of a poster: its description per language. */
+  photoAlt?: Record<Language, string>;
   /** Instagram post about the event, if there is one. */
   instagramUrl?: string;
+  /** Website of the event, if there is one (used when there is no Instagram post). */
+  websiteUrl?: string;
 }
 
 const COLOGNE = { en: 'Cologne', nl: 'Keulen', de: 'Köln' };
@@ -38,6 +45,7 @@ export const DJ_EVENTS: DjEvent[] = [
     city: COLOGNE,
     date: '2026-12-05',
     poster: nocturnaDecember2026,
+    instagramUrl: 'https://www.instagram.com/p/DgfnCPMs3ho/',
   },
   {
     name: 'La Juan D’Arienzo & Milonga Vos Popular',
@@ -61,6 +69,33 @@ export const DJ_EVENTS: DjEvent[] = [
     city: COLOGNE,
     date: '2026-01-03',
     poster: nocturnaNewYear2026,
+    instagramUrl: 'https://www.instagram.com/p/DS2uevgDBPN/',
+  },
+  {
+    name: 'Tango Brutal 2025',
+    host: 'Royal Theater',
+    city: { en: 'Heerlen', nl: 'Heerlen', de: 'Heerlen' },
+    date: '2025',
+    poster: tangoBrutal2025,
+    photoAlt: {
+      en: 'Joel Correa with headphones at the DJ table of Tango Brutal 2025',
+      nl: 'Joel Correa met koptelefoon achter de dj-tafel van Tango Brutal 2025',
+      de: 'Joel Correa mit Kopfhörern am DJ-Pult von Tango Brutal 2025',
+    },
+    websiteUrl: 'https://www.tangobrutal.com/',
+  },
+  {
+    name: 'Tangoabend im K+',
+    host: 'K+ Café, Kaiser Wilhelm Museum',
+    city: KREFELD,
+    date: '2025-06-15',
+    poster: kPlusCafe2025,
+    photoAlt: {
+      en: 'The K+ café of the Kaiser Wilhelm Museum in Krefeld',
+      nl: 'Het K+ café van het Kaiser Wilhelm Museum in Krefeld',
+      de: 'Das K+ Café im Kaiser Wilhelm Museum in Krefeld',
+    },
+    websiteUrl: 'https://kunstmuseenkrefeld.de/en/Program/2025/05/Tango-Nachmittag',
   },
   {
     name: 'Tanze Tango',
@@ -88,9 +123,3 @@ export const DJ_EVENTS: DjEvent[] = [
   },
 ];
 
-/** Events without a poster on the page, shown as a short list. */
-export const TANGO_BRUTAL_URL = 'https://www.tangobrutal.com/';
-export const MUSEUM_AFTERNOON = {
-  date: '2025-06-15',
-  url: 'https://kunstmuseenkrefeld.de/en/Program/2025/05/Tango-Nachmittag',
-};

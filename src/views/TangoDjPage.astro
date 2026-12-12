@@ -12,7 +12,7 @@ import introPhoto from '../assets/images/dj3.webp';
 import { LANGUAGE_DETAILS, pagePath, type Language } from '../i18n/languages';
 import { TANGO_DJ_TEXT } from '../i18n/content/tango-dj';
 import { fillText } from '../i18n/content/common';
-import { DJ_EVENTS, MUSEUM_AFTERNOON, TANGO_BRUTAL_URL } from '../data/dj-events';
+import { DJ_EVENTS } from '../data/dj-events';
 
 interface Props {
   language: Language;
@@ -23,9 +23,10 @@ const texts = TANGO_DJ_TEXT[language];
 const contactPage = pagePath('contact', language);
 const locale = LANGUAGE_DETAILS[language].htmlLang;
 
-/** "22 November 2024", or "May 2026" when only the month is known. */
+/** "22 November 2024", "May 2026" or "2025": only what is known. */
 function formatDate(date: string): string {
   const [year, month, day] = date.split('-').map(Number);
+  if (!month) return String(year);
   const value = new Date(Date.UTC(year, month - 1, day ?? 1));
   return new Intl.DateTimeFormat(locale, {
     timeZone: 'UTC',
@@ -101,10 +102,10 @@ function formatDate(date: string): string {
         {
           DJ_EVENTS.map((event) => (
             <li class="event" data-reveal>
-              <div class="event__poster">
+              <div class:list={['event__poster', { 'event__poster--photo': event.photoAlt }]}>
                 <Image
                   src={event.poster}
-                  alt={fillText(texts.events.posterAlt, { event: event.name })}
+                  alt={event.photoAlt?.[language] ?? fillText(texts.events.posterAlt, { event: event.name })}
                   widths={[360, 540, 720]}
                   sizes="(min-width: 1000px) 340px, (min-width: 640px) 45vw, 92vw"
                   loading="lazy"
@@ -118,28 +119,19 @@ function formatDate(date: string): string {
                 </p>
                 <h3 class="event__name">{event.name}</h3>
                 <p class="event__host">{event.host}</p>
-                {event.instagramUrl && (
+                {event.instagramUrl ? (
                   <a class="event__link" href={event.instagramUrl} target="_blank" rel="noopener">
                     {texts.events.viewPost} <span aria-hidden="true">↗</span>
                   </a>
-                )}
+                ) : event.websiteUrl ? (
+                  <a class="event__link" href={event.websiteUrl} target="_blank" rel="noopener">
+                    {texts.events.viewEvent} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
               </div>
             </li>
           ))
         }
-
-        <li class="also" data-reveal>
-        <h3>{texts.events.alsoHeading}</h3>
-        <ul>
-          <li>
-            <a href={TANGO_BRUTAL_URL} target="_blank" rel="noopener">{texts.events.tangoBrutal}</a>
-          </li>
-          <li>
-            <time datetime={MUSEUM_AFTERNOON.date}>{formatDate(MUSEUM_AFTERNOON.date)}</time>:{' '}
-            <a href={MUSEUM_AFTERNOON.url} target="_blank" rel="noopener">{texts.events.museumAfternoon}</a>
-          </li>
-        </ul>
-        </li>
       </ul>
     </div>
   </section>
@@ -282,6 +274,11 @@ function formatDate(date: string): string {
     object-fit: contain;
   }
 
+  /* Photos (not posters) fill the frame. */
+  .event__poster--photo :global(img) {
+    object-fit: cover;
+  }
+
   .event__body {
     display: flex;
     flex-direction: column;
@@ -322,37 +319,4 @@ function formatDate(date: string): string {
     color: var(--color-acento);
   }
 
-  /* Last cell of the events grid: fills the row after the seven posters. */
-  .also {
-    align-self: start;
-    padding: clamp(20px, 3vw, 28px);
-    background: var(--color-surface);
-    border: var(--border-subtle);
-    border-radius: var(--radius);
-  }
-
-  @media (min-width: 1000px) {
-    .also {
-      grid-column: span 2;
-    }
-  }
-
-  .also h3 {
-    margin: 0 0 10px;
-    font-size: 1.1rem;
-    color: var(--color-principal);
-  }
-
-  .also ul {
-    margin: 0;
-    padding-left: 1.2em;
-  }
-
-  .also li + li {
-    margin-top: 6px;
-  }
-
-  .also a {
-    color: var(--color-secundario);
-  }
 </style>
