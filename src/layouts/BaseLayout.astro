@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import HolidayBanner from '../components/HolidayBanner.astro';
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
@@ -159,6 +160,7 @@ const organizationSchema = {
     <a class="skip-link" href="#main">{texts.navigation.skipToContent}</a>
     <!-- Early in the DOM so keyboard users reach the consent choice first -->
     <CookieConsent language={language} />
+    <HolidayBanner language={language} />
     <Header siteName={BRAND_NAME} language={language} page={page} alternatePaths={alternatePaths} />
     <main id="main">
       <slot />

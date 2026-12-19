@@ -1,0 +1,133 @@
+---
+/**
+ * Holiday announcement bar, above the header on every page.
+ *
+ * - Disappears by itself from SHOW_UNTIL on: the check runs at build time and,
+ *   because the site is static, again in the visitor's browser.
+ * - The close button hides it for the rest of the visit (sessionStorage, no
+ *   personal data). It runs before the bar is painted, so it never flashes.
+ * - For a next announcement: change the texts in src/i18n/content/common.ts
+ *   (holidayBanner) and the date below.
+ */
+import { COMMON_TEXT, type CommonText } from '../i18n/content/common';
+import type { Language } from '../i18n/languages';
+
+interface Props {
+  language: Language;
+}
+
+/** First day the bar is no longer shown (classes start again). */
+const SHOW_UNTIL = '2027-01-08';
+
+const { language } = Astro.props;
+const texts: CommonText['holidayBanner'] = COMMON_TEXT[language].holidayBanner;
+const showAtBuild = new Date() < new Date(`${SHOW_UNTIL}T00:00:00`);
+---
+
+{
+  showAtBuild && (
+    <div class="holiday-banner" data-holiday-banner data-until={SHOW_UNTIL} role="region" aria-label={texts.text}>
+      <div class="holiday-banner__inner">
+        <svg class="holiday-banner__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5M3.4 10.3l3.4.9-.9 3.4M20.6 13.7l-3.4-.9.9-3.4M5.9 9.4l.9 3.4-3.4.9M18.1 14.6l-.9-3.4 3.4-.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p>{texts.text}</p>
+        <button type="button" class="holiday-banner__close" data-holiday-close aria-label={texts.close}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script is:inline>
+  // Inline and right after the bar, so a closed or expired bar is hidden before it is painted.
+  (() => {
+    const bar = document.querySelector('[data-holiday-banner]');
+    if (!bar) return;
+    const KEY = 'tangomj-holiday-banner-closed';
+    let closed = false;
+    try {
+      closed = sessionStorage.getItem(KEY) === bar.dataset.until;
+    } catch (e) {}
+    if (closed || new Date() >= new Date(bar.dataset.until + 'T00:00:00')) {
+      bar.remove();
+      return;
+    }
+    bar.querySelector('[data-holiday-close]').addEventListener('click', () => {
+      try {
+        sessionStorage.setItem(KEY, bar.dataset.until);
+      } catch (e) {}
+      bar.remove();
+      // Keep keyboard users in place instead of sending them back to the top of the page.
+      const main = document.getElementById('main');
+      if (main) {
+        main.setAttribute('tabindex', '-1');
+        main.focus({ preventScroll: true });
+      }
+    });
+  })();
+</script>
+
+<style>
+  .holiday-banner {
+    background: var(--color-principal);
+    color: #fff;
+    border-bottom: 3px solid var(--color-detalle);
+  }
+
+  .holiday-banner__inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: 10px var(--section-padding-x);
+    padding-right: max(8px, calc(var(--section-padding-x) - 12px));
+  }
+
+  .holiday-banner__icon {
+    flex-shrink: 0;
+    color: var(--color-detalle);
+  }
+
+  .holiday-banner p {
+    flex: 1;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .holiday-banner__close {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .holiday-banner__close:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  @media (max-width: 560px) {
+    .holiday-banner__icon {
+      display: none;
+    }
+
+    .holiday-banner p {
+      font-size: 14px;
+    }
+  }
+</style>

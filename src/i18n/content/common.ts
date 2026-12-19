@@ -121,6 +121,11 @@ const en = {
     message: 'Hi! I have a question about tango classes.',
     buttonLabel: 'Chat with us on WhatsApp',
   },
+  /** Announcement bar at the top of every page (HolidayBanner.astro). */
+  holidayBanner: {
+    text: 'Our classes are on a Christmas break until 8 January. We wish you a Merry Christmas and a Happy New Year!',
+    close: 'Close the message',
+  },
   community: {
     eyebrow: 'Community',
     heading: 'Growing tango in the south of the Netherlands',
@@ -237,6 +242,11 @@ const nl: CommonText = {
     message: 'Hoi! Ik heb een vraag over de tangolessen.',
     buttonLabel: 'Chat met ons via WhatsApp',
   },
+  /** Announcement bar at the top of every page (HolidayBanner.astro). */
+  holidayBanner: {
+    text: 'Onze lessen hebben kerstpauze tot 8 januari. We wensen je fijne feestdagen en een gelukkig nieuwjaar!',
+    close: 'Bericht sluiten',
+  },
   community: {
     eyebrow: 'Community',
     heading: 'Samen tango laten groeien in Zuid-Nederland',
@@ -351,6 +361,11 @@ const de: CommonText = {
   whatsapp: {
     message: 'Hallo! Ich habe eine Frage zum Tangounterricht.',
     buttonLabel: 'Schreib uns auf WhatsApp',
+  },
+  /** Announcement bar at the top of every page (HolidayBanner.astro). */
+  holidayBanner: {
+    text: 'Unser Unterricht macht bis zum 8. Januar Weihnachtspause. Wir wünschen dir frohe Weihnachten und ein gutes neues Jahr!',
+    close: 'Hinweis schließen',
   },
   community: {
     eyebrow: 'Community',
